@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Renders</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="renders"></div>
+    <script>
+        // Function to create a scene
+        function createScene(name, setup) {
+            const div = document.createElement('div');
+            div.style.width = '400px';
+            div.style.height = '400px';
+            div.style.display = 'inline-block';
+            div.style.margin = '10px';
+            const h3 = document.createElement('h3');
+            h3.textContent = name;
+            div.appendChild(h3);
+            document.getElementById('renders').appendChild(div);
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer();
+            renderer.setSize(400, 400);
+            div.appendChild(renderer.domElement);
+            setup(scene, camera);
+            camera.position.z = 5;
+            const animate = function () {
+                requestAnimationFrame(animate);
+                renderer.render(scene, camera);
+            };
+            animate();
+        }
+        // Character male
+        createScene('Male Character', (scene, camera) => {
+            const geometry = new THREE.CylinderGeometry(0.5, 0.5, 2, 8);
+            const material = new THREE.MeshBasicMaterial({color: 0x00ff00});
+            const body = new THREE.Mesh(geometry, material);
+            scene.add(body);
+            const headGeometry = new THREE.SphereGeometry(0.3, 8, 8);
+            const head = new THREE.Mesh(headGeometry, material);
+            head.position.y = 1.2;
+            scene.add(head);
+        });
+        // Similar for female, make body thinner
+        createScene('Female Character', (scene, camera) => {
+            const geometry = new THREE.CylinderGeometry(0.4, 0.4, 1.8, 8);
+            const material = new THREE.MeshBasicMaterial({color: 0xff00ff});
+            const body = new THREE.Mesh(geometry, material);
+            scene.add(body);
+            const headGeometry = new THREE.SphereGeometry(0.3, 8, 8);
+            const head = new THREE.Mesh(headGeometry, material);
+            head.position.y = 1.1;
+            scene.add(head);
+        });
+        // For items, e.g., sword
+        createScene('Sword', (scene, camera) => {
+            const geometry = new THREE.BoxGeometry(0.1, 2, 0.1);
+            const material = new THREE.MeshBasicMaterial({color: 0x888888});
+            const blade = new THREE.Mesh(geometry, material);
+            scene.add(blade);
+            const handleGeometry = new THREE.CylinderGeometry(0.05, 0.05, 0.5, 8);
+            const handle = new THREE.Mesh(handleGeometry, material);
+            handle.position.y = -1;
+            scene.add(handle);
+        });
+        // For landscape, simple terrain
+        createScene('Landscape', (scene, camera) => {
+            const geometry = new THREE.PlaneGeometry(10, 10, 10, 10);
+            const material = new THREE.MeshBasicMaterial({color: 0x00aa00, wireframe: true});
+            const plane = new THREE.Mesh(geometry, material);
+            plane.rotation.x = -Math.PI / 2;
+            scene.add(plane);
+        });
+    </script>
+</body>
+</html>

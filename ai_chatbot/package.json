@@ -1,0 +1,68 @@
+{
+  "name": "ai-video-chatbot-nsfw",
+  "version": "1.0.0",
+  "description": "Interactive AI chatbot with video generation and NSFW content for consenting adults",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000 -c-1",
+    "demo": "open demo.html"
+  },
+  "keywords": [
+    "ai",
+    "chatbot",
+    "video",
+    "nsfw",
+    "adult",
+    "interactive",
+    "voice",
+    "image",
+    "character"
+  ],
+  "author": "AI Development Team",
+  "license": "Personal Use Only - 18+",
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "Chrome >= 88",
+    "Firefox >= 85", 
+    "Safari >= 14",
+    "Edge >= 88"
+  ],
+  "features": {
+    "realTimeChat": true,
+    "voiceRecognition": true,
+    "voiceSynthesis": true,
+    "imageUpload": true,
+    "characterTransformation": true,
+    "videoGeneration": true,
+    "nsfwContent": true,
+    "contentModeration": true,
+    "ageVerification": true
+  },
+  "apis": {
+    "required": {
+      "deepai": "Content moderation and safety",
+      "openai": "Adult chat and conversation"
+    },
+    "optional": {
+      "huggingface": "Image generation",
+      "runwayml": "Video generation", 
+      "dId": "Talking avatar videos",
+      "stability": "High-quality images"
+    }
+  },
+  "safety": {
+    "ageRestriction": "18+ only for adult features",
+    "contentFiltering": "Automatic moderation",
+    "prohibitedContent": [
+      "underage",
+      "bestiality", 
+      "violence",
+      "illegal"
+    ]
+  }
+}
