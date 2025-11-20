@@ -11,9 +11,9 @@ class VideoGenerator {
             stability: 'https://api.stability.ai/v1/generation/stable-diffusion-xl-1024-v1-0/text-to-image'
         };
         this.apiKeys = {
-            runway: 'YOUR_RUNWAY_API_KEY',
-            dId: 'YOUR_D_ID_API_KEY', 
-            stability: 'YOUR_STABILITY_API_KEY'
+            runway: 'key_402ef8f22026e4e9bc226086ed01306b34c4a6567533fee28f8cf19edac47429772ed6f7d5663f3af948d0d4fb81c4778920c1b0644c932228cc36f2818bd755',
+            dId: 'cjNtbmFudGVjaG9AZ21haWwuY29t:DMOpCGMNgv32RxgvwZxlk', 
+            stability: 'sk-J7dNiRTDZ4g7nsuP4pcrNqyWMbnDI0DSEjVmrVVJzgDyCbV7'
         };
         this.videoQueue = [];
         this.generationSettings = {
